@@ -418,7 +418,7 @@ const LABELS = {pn: "अनुवादः", sn: "पङ्क्त्यर्
   }
 })();
 // the show button, first in the bar: off, only the paragraph numbers (and the
-// commentary on the mula) are shown in the text (shown is not enabled: the side pane's arrows still go to the rest);
+// commentary on the mula) are shown in the text, the default (shown is not enabled: the side pane's arrows still go to the rest);
 // kept like the toggles
 function showButton() {
   const b = document.createElement("button");
@@ -432,11 +432,11 @@ function showButton() {
     body.classList.toggle("bare", off);
     b.classList.toggle("off", off);
     b.setAttribute("aria-pressed", String(!off));
-    try { localStorage.setItem("bare", off ? "1" : ""); } catch (e) {}
+    try { localStorage.setItem("bare", off ? "1" : "0"); } catch (e) {}
   };
   b.onclick = () => set(!body.classList.contains("bare"));
-  let off = false;
-  try { off = localStorage.getItem("bare") === "1"; } catch (e) {}
+  let off = true;   // off by default: "0" is kept once it is turned on
+  try { off = localStorage.getItem("bare") !== "0"; } catch (e) {}
   set(off);
   return b;
 }
