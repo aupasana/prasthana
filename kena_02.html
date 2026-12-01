@@ -55,7 +55,7 @@ aside { background: var(--panel); overflow-y: auto; position: relative; }
 /* each panel keeps its own column, so a closed one leaves no gap */
 #side { grid-column: 3; grid-row: 1; width: clamp(28rem, 40vw, 52rem); border-left: 1px solid var(--line); padding: 0 1.25rem 1rem; }
 body.nav-closed #nav, body.side-closed #side { display: none; }
-#nav a.home { display: block; color: var(--muted); text-decoration: none; margin: 0 0 0.4rem; font-size: 0.9em; }
+#nav a.home { display: flex; align-items: center; gap: 0.35rem; color: var(--muted); text-decoration: none; margin: 0 0 0.4rem; font-size: 0.9em; }
 #nav a.home:hover { color: var(--text); }
 #lipi { margin: 0 0 0.9rem; }
 #size { display: flex; gap: 0.3rem; margin: 0 0 0.5rem; }
@@ -204,7 +204,7 @@ body:not(.side-closed) main a.active { background: var(--actbg); outline: 2px so
 </head>
 <body class="side-closed">
 <aside id="nav">
-<a class="home" href="index.html">प्रस्थानत्रयी</a><nav class="works"><a href="isha.html">ई॰</a> <a href="kena_01.html" class="here">के॰</a> <a href="katha_01.html">क॰</a> <a href="prashna_01.html">प्र॰</a> <a href="mundaka_01.html">मु॰</a> <a href="mandukya_01.html">मा॰</a> <a href="taittiriya_01.html">तै॰</a> <a href="aitareya_01.html">ऐ॰</a> <a href="chandogya_01.html">छा॰</a> <a href="brihadaranyaka_01.html">बृ॰</a> <a href="gita_01.html">गी॰</a> <a href="brahmasutra_01.html">सू॰</a></nav><div id="size"></div><div id="font"></div><div id="lipi"></div>
+<a class="home" href="index.html"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>प्रस्थानत्रयी</a><nav class="works"><a href="isha.html">ई॰</a> <a href="kena_01.html" class="here">के॰</a> <a href="katha_01.html">क॰</a> <a href="prashna_01.html">प्र॰</a> <a href="mundaka_01.html">मु॰</a> <a href="mandukya_01.html">मा॰</a> <a href="taittiriya_01.html">तै॰</a> <a href="aitareya_01.html">ऐ॰</a> <a href="chandogya_01.html">छा॰</a> <a href="brihadaranyaka_01.html">बृ॰</a> <a href="gita_01.html">गी॰</a> <a href="brahmasutra_01.html">सू॰</a> <a href="daily.html" style="flex-basis: 100%; margin-top: 0.3rem">दैनिकपाठः</a></nav><div id="size"></div><div id="font"></div><div id="lipi"></div>
 <h1>केनोपनिषत्पदभाष्यम्</h1>
 <ol class="chapters"><li><a href="kena_01.html">प्रथमः खण्डः</a></li><li class="here"><a href="kena_02.html">द्वितीयः खण्डः</a></li><li><a href="kena_03.html">तृतीयः खण्डः</a></li><li><a href="kena_04.html">चतुर्थः खण्डः</a></li></ol>
 <ol class="toc"><li><a href="#KP-C02-V01">मन्त्रः २.१</a></li><li><a href="#KP-C02-V02">मन्त्रः २.२</a></li><li><a href="#KP-C02-V03">मन्त्रः २.३</a></li><li><a href="#KP-C02-V04">मन्त्रः २.४</a></li><li><a href="#KP-C02-V05">मन्त्रः २.५</a></li></ol>
