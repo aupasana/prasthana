@@ -150,8 +150,9 @@ h2.vibhaga { text-align: center; font-weight: 600; font-size: calc(1.5rem + 6pt 
 #side .mani .ms .ava, #side .mani .ms .fn { margin: 0; }
 #side .mani .ms .en { margin-top: 0.2rem; font-weight: normal; }
 .uvaca { font-size: 0.75em; font-weight: 400; color: var(--muted); margin-bottom: 0.2rem; }
-/* the mantra a link (page.html#id) arrived at */
-section.mula:target .mtext { background: var(--mark); border-radius: 6px; }
+/* the mantra being read: the one the bar names (set as the main pane scrolls,
+   however it got there: the contents, ‹ ›, the side pane, a link page.html#id) */
+section.mula.here .mtext { background: var(--mark); border-radius: 6px; }
 .mtext { font-size: calc(1.3rem + 6pt + var(--bump)); line-height: 1.9; font-weight: 600; }
 p.bh { font-size: calc(1.15rem + 6pt + var(--bump)); line-height: 2.1; margin: 0 0 1.1rem; position: relative; }
 p.colophon { text-align: center; font-size: calc(1.1rem + 6pt + var(--bump)); margin: 2rem 0; }
@@ -556,12 +557,14 @@ arrows();
     return {mula, at, last};
   });
   let to = [];   // the mulas ‹ › go to
-  const go = el => main.scrollBy({top: el.getBoundingClientRect().top - bar.getBoundingClientRect().bottom, behavior: "smooth"});
+  // to the mula, the address following (replaced, not added to the history)
+  const go = el => { history.replaceState(null, "", "#" + el.id);
+    main.scrollBy({top: el.getBoundingClientRect().top - bar.getBoundingClientRect().bottom, behavior: "smooth"}); };
   prev.onclick = () => to[0] && go(to[0]);
   next.onclick = () => to[1] && go(to[1]);
   const num = m => { const t = m.querySelector(".mno").textContent.trim(), r = t.split(/\s+/).slice(1).join(" ");
     return /[0-9०-९]/.test(r) ? r : t; };
-  let lit = [];
+  let lit = [], hereM = null;
   function update() {
     const line = bar.getBoundingClientRect().bottom + 1;
     let lo = 0, hi = els.length - 1, i = 0;
@@ -572,6 +575,8 @@ arrows();
     const place = on ? num(x.mula) : x.at ? (toc[x.at.id][0].textContent) : "";
     const text = `${D.text} ${place}`;
     if (here.dataset.t !== text) { here.dataset.t = text; here.textContent = text; if (window.lipi) lipi.apply(here); }
+    const m = on ? x.mula : null;   // the mantra the bar names is the one highlighted
+    if (m !== hereM) { hereM && hereM.classList.remove("here"); m && m.classList.add("here"); hereM = m; }
     to = [mulas[on ? x.last - 1 : x.last], mulas[x.last + 1]];
     [prev, next].forEach((b, k) => { b.disabled = !to[k]; b.title = to[k] ? to[k].querySelector(".mno").textContent : ""; });
     const now = x.at ? toc[x.at.id] : [];
